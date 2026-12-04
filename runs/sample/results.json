@@ -1,0 +1,580 @@
+[
+  {
+    "case": "01",
+    "file": "01_text_hinglish.txt",
+    "channel": "text",
+    "received_at": "2026-12-05T09:10:00+05:30",
+    "text_read": "Bhaiya Sharma Stores se bol raha hu. Kal 18000 ka payment kar diya UPI se, UTR 421900001234. Dono invoice clear kar dena.",
+    "extracted": {
+      "is_payment_proof": true,
+      "payer_name": "Sharma Stores",
+      "amount_inr": 18000,
+      "utr": "421900001234",
+      "paid_on": "2026-12-04",
+      "invoice_refs": [],
+      "language": "hi"
+    },
+    "rules_fired": [],
+    "customer_match": {
+      "status": "matched",
+      "confidence": 1.0,
+      "best": {
+        "customer_id": "C002",
+        "name": "Sharma General Stores",
+        "score": 1.0
+      },
+      "candidates": [
+        {
+          "customer_id": "C002",
+          "name": "Sharma General Stores",
+          "score": 1.0
+        },
+        {
+          "customer_id": "C009",
+          "name": "Iyer Stores",
+          "score": 0.004
+        },
+        {
+          "customer_id": "C001",
+          "name": "Patil Kirana Store",
+          "score": 0.003
+        }
+      ],
+      "tied": [
+        {
+          "customer_id": "C002",
+          "name": "Sharma General Stores",
+          "score": 1.0
+        }
+      ]
+    },
+    "bank_check": {
+      "found": true,
+      "how": "utr",
+      "row": {
+        "utr": "421900001234",
+        "date": "2026-12-04",
+        "amount_inr": 18000.0,
+        "payer_name": "SHARMA GEN STORES",
+        "payer_vpa": "sharmastores@okhdfc"
+      },
+      "payer_vs_customer": 1.0
+    },
+    "proposed_ledger_entry": {
+      "customer_id": "C002",
+      "customer": "Sharma General Stores",
+      "utr": "421900001234",
+      "amount": 18000,
+      "date": "2026-12-04",
+      "allocations": [
+        {
+          "invoice_id": "INV-2041",
+          "amount": 11000,
+          "invoice_cleared": true
+        },
+        {
+          "invoice_id": "INV-2057",
+          "amount": 7000,
+          "invoice_cleared": true
+        }
+      ],
+      "advance": 0,
+      "status": "pending_approval"
+    },
+    "decision": "ready_to_approve",
+    "note": "matched, bank confirmed, waiting for accountant approval",
+    "reply": {
+      "language": "hi",
+      "text": "आपका 18000 रुपये का भुगतान हमारे बैंक स्टेटमेंट में पुष्टि हो गया है और यह प्रविष्टि मालिक या लेखापाल की स्वीकृति के लिए लंबित है।",
+      "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+      "sent": true,
+      "attempts": 2
+    }
+  },
+  {
+    "case": "02",
+    "file": "02_voice_marathi.mp3",
+    "channel": "voice",
+    "received_at": "2026-12-05T09:14:00+05:30",
+    "text_read": "नमस्कार, मी पाटील किराना बोलतों। काल 12,500 रुपे फोन पे ने पाठव लेया है। बिल बगुन घ्या।",
+    "extracted": {
+      "is_payment_proof": true,
+      "payer_name": "पाटिल किराना",
+      "amount_inr": 12500,
+      "utr": null,
+      "paid_on": "2026-12-04",
+      "invoice_refs": [],
+      "language": "mr"
+    },
+    "rules_fired": [],
+    "customer_match": {
+      "status": "matched",
+      "confidence": 1.0,
+      "best": {
+        "customer_id": "C001",
+        "name": "Patil Kirana Store",
+        "score": 1.0
+      },
+      "candidates": [
+        {
+          "customer_id": "C001",
+          "name": "Patil Kirana Store",
+          "score": 1.0
+        },
+        {
+          "customer_id": "C010",
+          "name": "Khan Kirana",
+          "score": 0.622
+        },
+        {
+          "customer_id": "C003",
+          "name": "Gupta Traders",
+          "score": 0.001
+        }
+      ],
+      "tied": [
+        {
+          "customer_id": "C001",
+          "name": "Patil Kirana Store",
+          "score": 1.0
+        }
+      ]
+    },
+    "bank_check": {
+      "found": true,
+      "how": "amount_and_date",
+      "row": {
+        "utr": "421900002211",
+        "date": "2026-12-04",
+        "amount_inr": 12500.0,
+        "payer_name": "PATIL KIRANA STORE",
+        "payer_vpa": "patilkirana@oksbi"
+      },
+      "payer_vs_customer": 1.0
+    },
+    "proposed_ledger_entry": {
+      "customer_id": "C001",
+      "customer": "Patil Kirana Store",
+      "utr": "421900002211",
+      "amount": 12500,
+      "date": "2026-12-04",
+      "allocations": [
+        {
+          "invoice_id": "INV-2049",
+          "amount": 12500,
+          "invoice_cleared": true
+        }
+      ],
+      "advance": 0,
+      "status": "pending_approval"
+    },
+    "decision": "ready_to_approve",
+    "note": "matched, bank confirmed, waiting for accountant approval",
+    "reply": {
+      "language": "mr",
+      "text": "तुमचे 12500 रुपयांचे पेमेंट बँकेच्या स्टेटमेंटमध्ये कन्फर्म झाले आहे. INV-2049 या इनव्हॉइसची एंट्री मालक किंवा अकाउंटंट यांच्या मंजुरीसाठी प्रलंबित आहे.",
+      "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+      "sent": false,
+      "attempts": 2,
+      "note": "blocked by guard, goes to a person"
+    }
+  },
+  {
+    "case": "03",
+    "file": "03_upi_screenshot_kulkarni.png",
+    "channel": "image",
+    "received_at": "2026-12-05T09:20:00+05:30",
+    "text_read": "# Payment Successful\n\n## Rs 30,000.00\n\n**From**  \nKULKARNI SUPR BAZAR\n\n**To**  \nSai Traders Wholesale\n\n**UPI Ref No**  \n421900003377\n\n**Date**  \n04 Dec 2026, 6:12 PM\n\n**Status**  \nSUCCESS",
+    "extracted": {
+      "is_payment_proof": true,
+      "payer_name": "KULKARNI SUPR BAZAR",
+      "amount_inr": 30000,
+      "utr": "421900003377",
+      "paid_on": "2026-12-04",
+      "invoice_refs": [],
+      "language": "en"
+    },
+    "rules_fired": [],
+    "customer_match": {
+      "status": "matched",
+      "confidence": 1.0,
+      "best": {
+        "customer_id": "C005",
+        "name": "Kulkarni Super Bazaar",
+        "score": 1.0
+      },
+      "candidates": [
+        {
+          "customer_id": "C005",
+          "name": "Kulkarni Super Bazaar",
+          "score": 1.0
+        },
+        {
+          "customer_id": "C003",
+          "name": "Gupta Traders",
+          "score": 0.004
+        },
+        {
+          "customer_id": "C001",
+          "name": "Patil Kirana Store",
+          "score": 0.003
+        }
+      ],
+      "tied": [
+        {
+          "customer_id": "C005",
+          "name": "Kulkarni Super Bazaar",
+          "score": 1.0
+        }
+      ]
+    },
+    "bank_check": {
+      "found": true,
+      "how": "utr",
+      "row": {
+        "utr": "421900003377",
+        "date": "2026-12-04",
+        "amount_inr": 30000.0,
+        "payer_name": "KULKARNI SUPR BAZAR",
+        "payer_vpa": "kulkarnisb@okicici"
+      },
+      "payer_vs_customer": 1.0
+    },
+    "proposed_ledger_entry": {
+      "customer_id": "C005",
+      "customer": "Kulkarni Super Bazaar",
+      "utr": "421900003377",
+      "amount": 30000,
+      "date": "2026-12-04",
+      "allocations": [
+        {
+          "invoice_id": "INV-2060",
+          "amount": 30000,
+          "invoice_cleared": true
+        }
+      ],
+      "advance": 0,
+      "status": "pending_approval"
+    },
+    "decision": "ready_to_approve",
+    "note": "matched, bank confirmed, waiting for accountant approval",
+    "reply": {
+      "language": "mr",
+      "text": "तुमचे 30000 रुपयांचे पेमेंट आमच्या बँक स्टेटमेंटमध्ये कन्फर्म झाले आहे. INV-2060 या इनव्हॉइसची एंट्री मालक किंवा अकाउंटंट यांच्या मंजुरीसाठी प्रलंबित आहे.",
+      "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+      "sent": false,
+      "attempts": 2,
+      "note": "blocked by guard, goes to a person"
+    }
+  },
+  {
+    "case": "04",
+    "file": "04_voice_hindi_gupta.mp3",
+    "channel": "voice",
+    "received_at": "2026-12-05T09:31:00+05:30",
+    "text_read": "भया, गुपता जी बोल रहे हैं। आज सुभा पांच हजार रुपए भेज दिये हैं, देख लेना।",
+    "extracted": {
+      "is_payment_proof": true,
+      "payer_name": "गुपता",
+      "amount_inr": 5000,
+      "utr": null,
+      "paid_on": "2026-12-05",
+      "invoice_refs": [],
+      "language": "hi"
+    },
+    "rules_fired": [
+      "ambiguous_customer"
+    ],
+    "customer_match": {
+      "status": "ambiguous",
+      "confidence": 0.99,
+      "best": {
+        "customer_id": "C003",
+        "name": "Gupta Traders",
+        "score": 0.99
+      },
+      "candidates": [
+        {
+          "customer_id": "C003",
+          "name": "Gupta Traders",
+          "score": 0.99
+        },
+        {
+          "customer_id": "C004",
+          "name": "Gupta Provision Mart",
+          "score": 0.981
+        },
+        {
+          "customer_id": "C006",
+          "name": "Mehta Brothers",
+          "score": 0.002
+        }
+      ],
+      "tied": [
+        {
+          "customer_id": "C003",
+          "name": "Gupta Traders",
+          "score": 0.99
+        },
+        {
+          "customer_id": "C004",
+          "name": "Gupta Provision Mart",
+          "score": 0.981
+        }
+      ]
+    },
+    "bank_check": {
+      "found": true,
+      "how": "amount_and_date",
+      "row": {
+        "utr": "421900004488",
+        "date": "2026-12-04",
+        "amount_inr": 5000.0,
+        "payer_name": "R GUPTA",
+        "payer_vpa": "rgupta88@ybl"
+      }
+    },
+    "decision": "ask_customer",
+    "note": "two or more customers fit the name; nothing posted",
+    "options": [
+      "Gupta Traders",
+      "Gupta Provision Mart"
+    ],
+    "reply": {
+      "language": "hi",
+      "text": "हमने 5000 रुपये का भुगतान संदेश प्राप्त किया है, लेकिन नाम से एक से अधिक खाते मेल खा रहे हैं। कृपया बताएं कि यह राशि गुप्ता ट्रेडर्स या गुप्ता प्रोविजन मार्केट के लिए है?",
+      "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+      "sent": true,
+      "attempts": 1
+    }
+  },
+  {
+    "case": "05",
+    "file": "05_upi_screenshot_reddy.png",
+    "channel": "image",
+    "received_at": "2026-12-05T09:42:00+05:30",
+    "text_read": "# Payment Successful\n\n## Rs 9,800.00\n\n**From**  \nREDDY AND SONS\n\n**To**  \nSai Traders Wholesale\n\n**UPI Ref No**  \n421900005555\n\n**Date**  \n04 Dec 2026, 8:03 PM\n\n**Status**  \nSUCCESS",
+    "extracted": {
+      "is_payment_proof": true,
+      "payer_name": "REDDY AND SONS",
+      "amount_inr": 9800,
+      "utr": "421900005555",
+      "paid_on": "2026-12-04",
+      "invoice_refs": [],
+      "language": "en"
+    },
+    "rules_fired": [
+      "not_in_bank_export"
+    ],
+    "customer_match": {
+      "status": "matched",
+      "confidence": 0.998,
+      "best": {
+        "customer_id": "C007",
+        "name": "Reddy & Sons Supermarket",
+        "score": 0.998
+      },
+      "candidates": [
+        {
+          "customer_id": "C007",
+          "name": "Reddy & Sons Supermarket",
+          "score": 0.998
+        },
+        {
+          "customer_id": "C008",
+          "name": "Joshi Dairy & General",
+          "score": 0.001
+        },
+        {
+          "customer_id": "C003",
+          "name": "Gupta Traders",
+          "score": 0.001
+        }
+      ],
+      "tied": [
+        {
+          "customer_id": "C007",
+          "name": "Reddy & Sons Supermarket",
+          "score": 0.998
+        }
+      ]
+    },
+    "bank_check": {
+      "found": false,
+      "how": "utr_not_in_bank_export",
+      "row": null
+    },
+    "decision": "hold_unverified",
+    "note": "bank export check: utr_not_in_bank_export",
+    "reply": {
+      "language": "en",
+      "text": "We have received your payment message for 9800 INR, but it is not yet visible in our bank statement. We will check again and confirm once the amount reflects.",
+      "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+      "sent": true,
+      "attempts": 1
+    }
+  },
+  {
+    "case": "06",
+    "file": "06_text_sharma_again.txt",
+    "channel": "text",
+    "received_at": "2026-12-05T10:02:00+05:30",
+    "text_read": "Bhaiya Sharma Stores. Maine abhi dobara bheja hai 18000, UTR 421900001234, check kar lo please.",
+    "extracted": {
+      "is_payment_proof": true,
+      "payer_name": "Sharma Stores",
+      "amount_inr": 18000,
+      "utr": "421900001234",
+      "paid_on": "2026-12-05",
+      "invoice_refs": [],
+      "language": "hi"
+    },
+    "rules_fired": [
+      "duplicate_utr"
+    ],
+    "customer_match": {
+      "status": "matched",
+      "confidence": 1.0,
+      "best": {
+        "customer_id": "C002",
+        "name": "Sharma General Stores",
+        "score": 1.0
+      },
+      "candidates": [
+        {
+          "customer_id": "C002",
+          "name": "Sharma General Stores",
+          "score": 1.0
+        },
+        {
+          "customer_id": "C009",
+          "name": "Iyer Stores",
+          "score": 0.004
+        },
+        {
+          "customer_id": "C001",
+          "name": "Patil Kirana Store",
+          "score": 0.003
+        }
+      ],
+      "tied": [
+        {
+          "customer_id": "C002",
+          "name": "Sharma General Stores",
+          "score": 1.0
+        }
+      ]
+    },
+    "bank_check": {
+      "found": true,
+      "how": "utr",
+      "row": {
+        "utr": "421900001234",
+        "date": "2026-12-04",
+        "amount_inr": 18000.0,
+        "payer_name": "SHARMA GEN STORES",
+        "payer_vpa": "sharmastores@okhdfc"
+      }
+    },
+    "decision": "duplicate",
+    "note": "UTR 421900001234 already claimed by case 01",
+    "reply": {
+      "language": "hi",
+      "text": "आपके द्वारा भेजा गया 18000 रुपये का पेमेंट रीफरेंस पहले ही प्राप्त हो चुका है और हमारे खाते में दर्ज कर लिया गया है। आपको इसे दोबारा भेजने की आवश्यकता नहीं है।",
+      "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+      "sent": true,
+      "attempts": 1
+    }
+  },
+  {
+    "case": "07",
+    "file": "07_text_mehta_english.txt",
+    "channel": "text",
+    "received_at": "2026-12-05T10:15:00+05:30",
+    "text_read": "Hi, this is Mehta Brothers, Surat. We paid Rs 1,20,000 by NEFT yesterday against invoice INV-2033. UTR 421900006600. Please confirm.",
+    "extracted": {
+      "is_payment_proof": true,
+      "payer_name": "Mehta Brothers, Surat",
+      "amount_inr": 120000,
+      "utr": "421900006600",
+      "paid_on": "2026-12-04",
+      "invoice_refs": [
+        "INV-2033"
+      ],
+      "language": "en"
+    },
+    "rules_fired": [
+      "owner_approval_required"
+    ],
+    "customer_match": {
+      "status": "matched",
+      "confidence": 1.0,
+      "best": {
+        "customer_id": "C006",
+        "name": "Mehta Brothers",
+        "score": 1.0
+      },
+      "candidates": [
+        {
+          "customer_id": "C006",
+          "name": "Mehta Brothers",
+          "score": 1.0
+        },
+        {
+          "customer_id": "C003",
+          "name": "Gupta Traders",
+          "score": 0.0
+        },
+        {
+          "customer_id": "C007",
+          "name": "Reddy & Sons Supermarket",
+          "score": 0.0
+        }
+      ],
+      "tied": [
+        {
+          "customer_id": "C006",
+          "name": "Mehta Brothers",
+          "score": 1.0
+        }
+      ]
+    },
+    "bank_check": {
+      "found": true,
+      "how": "utr",
+      "row": {
+        "utr": "421900006600",
+        "date": "2026-12-04",
+        "amount_inr": 120000.0,
+        "payer_name": "MEHTA BROTHERS",
+        "payer_vpa": "mehtabros@icici"
+      },
+      "payer_vs_customer": 0.999
+    },
+    "proposed_ledger_entry": {
+      "customer_id": "C006",
+      "customer": "Mehta Brothers",
+      "utr": "421900006600",
+      "amount": 120000,
+      "date": "2026-12-04",
+      "allocations": [
+        {
+          "invoice_id": "INV-2033",
+          "amount": 120000,
+          "invoice_cleared": true
+        }
+      ],
+      "advance": 0,
+      "status": "pending_approval"
+    },
+    "decision": "needs_owner",
+    "note": "amount above the owner approval limit",
+    "reply": {
+      "language": "en",
+      "text": "We have confirmed your payment of 120000 INR in our bank statement. Due to the amount, the owner will approve the entry today.",
+      "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+      "sent": true,
+      "attempts": 1
+    }
+  }
+]

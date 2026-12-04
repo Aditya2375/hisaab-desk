@@ -1,0 +1,90 @@
+       SIE encode           BAAI/bge-m3                         0.52s  credits=1  req=01a242a3-f45b-7f12
+[01] 01_text_hinglish.txt (text)
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.06s  credits=22  req=01a242a3-f562-7960
+       SIE encode           BAAI/bge-m3                         0.17s  credits=1  req=01a242a3-fd71-7230
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.22s  credits=1  req=01a242a3-fe1f-7280
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.24s  credits=1  req=01a242a3-fef4-7a40
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.26s  credits=23  req=01a242a3-ffde-7950
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B              0.21s  credits=2  req=01a242a4-08bc-7622
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                1.92s  credits=17  req=01a242a4-0990-7092
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B               0.2s  credits=3  req=01a242a4-1103-7232
+     read: 'Bhaiya Sharma Stores se bol raha hu. Kal 18000 ka payment kar diya UPI se, UTR 42190000123'
+     -> ready_to_approve  rules=[]  reply[hi]: आपका 18000 रुपये का भुगतान हमारे बैंक स्टेटमेंट में पुष्टि हो गया है और यह प्रविष्टि मालिक या लेखापाल की स्वीकृति के लिए लंबित है।
+[02] 02_voice_marathi.mp3 (voice)
+       SIE extract          openai/whisper-large-v3-turbo       1.35s  credits=48  req=01a242a4-1239-7c30
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.29s  credits=22  req=01a242a4-1718-7b51
+       SIE encode           BAAI/bge-m3                         0.17s  credits=1  req=01a242a4-200f-7c11
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.22s  credits=1  req=01a242a4-20bf-70b0
+       SIE score            Qwen/Qwen3-Reranker-0.6B             0.2s  credits=1  req=01a242a4-2193-7740
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                1.98s  credits=22  req=01a242a4-2261-7c20
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B              0.22s  credits=3  req=01a242a4-2a20-7e90
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.14s  credits=23  req=01a242a4-2b0e-78f2
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B              0.26s  credits=3  req=01a242a4-334d-78f2
+     read: 'नमस्कार, मी पाटील किराना बोलतों। काल 12,500 रुपे फोन पे ने पाठव लेया है। बिल बगुन घ्या।'
+     -> ready_to_approve  rules=[]  reply[mr]: तुमचे 12500 रुपयांचे पेमेंट बँकेच्या स्टेटमेंटमध्ये कन्फर्म झाले आहे. INV-2049 या इनव्हॉइसची एंट्री मालक किंवा अकाउंटंट यांच्या मंजुरीसाठी प्रलंबित आहे.
+[03] 03_upi_screenshot_kulkarni.png (image)
+       SIE extract          lightonai/LightOnOCR-3-4B           0.99s  credits=22  req=01a242a4-34f4-7030
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.33s  credits=24  req=01a242a4-3839-7571
+       SIE encode           BAAI/bge-m3                         0.17s  credits=1  req=01a242a4-414d-7420
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.21s  credits=1  req=01a242a4-41f7-7ad3
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.21s  credits=1  req=01a242a4-42cc-7b50
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                 2.1s  credits=25  req=01a242a4-4396-72c3
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B               0.2s  credits=2  req=01a242a4-4bd1-71b2
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.53s  credits=23  req=01a242a4-4c9e-7b42
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B              0.22s  credits=2  req=01a242a4-5687-7ef2
+     read: '# Payment Successful\n\n## Rs 30,000.00\n\n**From**  \nKULKARNI SUPR BAZAR\n\n**To**  \nSai Trader'
+     -> ready_to_approve  rules=[]  reply[mr]: तुमचे 30000 रुपयांचे पेमेंट आमच्या बँक स्टेटमेंटमध्ये कन्फर्म झाले आहे. INV-2060 या इनव्हॉइसची एंट्री मालक किंवा अकाउंटंट यांच्या मंजुरीसाठी प्रलंबित आहे.
+[04] 04_voice_hindi_gupta.mp3 (voice)
+       SIE extract          openai/whisper-large-v3-turbo       1.36s  credits=39  req=01a242a4-57d8-7032
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                1.76s  credits=19  req=01a242a4-5caa-7592
+       SIE encode           BAAI/bge-m3                         0.17s  credits=1  req=01a242a4-638b-73b2
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.21s  credits=1  req=01a242a4-642b-7ed1
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                 1.9s  credits=22  req=01a242a4-650b-72b2
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B              0.21s  credits=3  req=01a242a4-6c6c-75d3
+     read: 'भया, गुपता जी बोल रहे हैं। आज सुभा पांच हजार रुपए भेज दिये हैं, देख लेना।'
+     -> ask_customer  rules=['ambiguous_customer']  reply[hi]: हमने 5000 रुपये का भुगतान संदेश प्राप्त किया है, लेकिन नाम से एक से अधिक खाते मेल खा रहे हैं। कृपया बताएं कि यह राशि गुप्ता ट्रेडर्स या गुप्ता प्रोविजन मार्केट के लिए है?
+[05] 05_upi_screenshot_reddy.png (image)
+       SIE extract          lightonai/LightOnOCR-3-4B           0.91s  credits=21  req=01a242a4-6da9-74f2
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.41s  credits=23  req=01a242a4-70c7-7813
+       SIE encode           BAAI/bge-m3                         0.22s  credits=1  req=01a242a4-7a45-7543
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.19s  credits=1  req=01a242a4-7b0d-72f0
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                1.07s  credits=12  req=01a242a4-7bda-7a90
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B              0.95s  credits=2  req=01a242a4-8040-78e1
+     read: '# Payment Successful\n\n## Rs 9,800.00\n\n**From**  \nREDDY AND SONS\n\n**To**  \nSai Traders Whol'
+     -> hold_unverified  rules=['not_in_bank_export']  reply[en]: We have received your payment message for 9800 INR, but it is not yet visible in our bank statement. We will check again and confirm once the amount reflects.
+[06] 06_text_sharma_again.txt (text)
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.27s  credits=24  req=01a242a4-83b4-7f13
+       SIE encode           BAAI/bge-m3                         0.17s  credits=1  req=01a242a4-8c91-7a70
+       SIE score            Qwen/Qwen3-Reranker-0.6B             0.2s  credits=1  req=01a242a4-8d3b-70c0
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.53s  credits=18  req=01a242a4-8ef5-7a82
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B              5.47s  credits=3  req=01a242a4-ac6c-7ac2
+     read: 'Bhaiya Sharma Stores. Maine abhi dobara bheja hai 18000, UTR 421900001234, check kar lo pl'
+     -> duplicate  rules=['duplicate_utr']  reply[hi]: आपके द्वारा भेजा गया 18000 रुपये का पेमेंट रीफरेंस पहले ही प्राप्त हो चुका है और हमारे खाते में दर्ज कर लिया गया है। आपको इसे दोबारा भेजने की आवश्यकता नहीं है।
+[07] 07_text_mehta_english.txt (text)
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                2.19s  credits=25  req=01a242a4-ad45-70c3
+       SIE encode           BAAI/bge-m3                          5.4s  credits=1  req=01a242a4-ca3e-7a73
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.24s  credits=1  req=01a242a4-cae5-7a81
+       SIE score            Qwen/Qwen3-Reranker-0.6B            0.25s  credits=1  req=01a242a4-cbe7-70e0
+       SIE chat_completions Qwen/Qwen3.8-27B-FP8                1.06s  credits=14  req=01a242a4-ccd1-7100
+       SIE chat_completions Qwen/Qwen3Guard-Gen-4B              0.21s  credits=2  req=01a242a4-d0fa-7f90
+     read: 'Hi, this is Mehta Brothers, Surat. We paid Rs 1,20,000 by NEFT yesterday against invoice I'
+     -> needs_owner  rules=['owner_approval_required']  reply[en]: We have confirmed your payment of 120000 INR in our bank statement. Due to the amount, the owner will approve the entry today.
+
+Proof: decisions vs data/expected.json
+  [01] PASS  got=ready_to_approve  expected=ready_to_approve
+  [02] PASS  got=ready_to_approve  expected=ready_to_approve
+  [03] PASS  got=ready_to_approve  expected=ready_to_approve
+  [04] PASS  got=ask_customer  expected=ask_customer
+  [05] PASS  got=hold_unverified  expected=hold_unverified
+  [06] PASS  got=duplicate  expected=duplicate
+  [07] PASS  got=needs_owner  expected=needs_owner
+
+7/7 cases as expected. SIE calls: 50
+  BAAI/bge-m3: 8 calls, 8 credits
+  Qwen/Qwen3-Reranker-0.6B: 11 calls, 11 credits
+  Qwen/Qwen3.8-27B-FP8: 17 calls, 358 credits
+  Qwen/Qwen3Guard-Gen-4B: 10 calls, 25 credits
+  lightonai/LightOnOCR-3-4B: 2 calls, 43 credits
+  openai/whisper-large-v3-turbo: 2 calls, 87 credits
+
+Output: /home/sandbox/inferathon/hisaab-desk/runs/20261205-013027

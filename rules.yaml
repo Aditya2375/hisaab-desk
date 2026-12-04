@@ -1,0 +1,30 @@
+# Every model name, threshold and business rule Hisaab Desk uses. Change a line, rerun.
+
+models:
+  transcribe: openai/whisper-large-v3-turbo      # voice notes (Hindi, Marathi) to text
+  ocr: lightonai/LightOnOCR-3-4B                 # UPI screenshots and photos to text
+  extract: Qwen/Qwen3.8-27B-FP8                  # message text to typed payment fields (JSON schema)
+  embed: BAAI/bge-m3                             # shortlist customers for a messy name (Roman + Devanagari)
+  rerank: Qwen/Qwen3-Reranker-0.6B               # score each shortlisted customer / bank payer name
+  write: Qwen/Qwen3.8-27B-FP8                    # compose the reply in the sender's language
+  guard: Qwen/Qwen3Guard-Gen-4B                  # check every outgoing message before it goes out
+
+matching:
+  shortlist: 5              # customers passed from embeddings to the reranker
+  accept_score: 0.80        # best rerank score needed to name a customer
+  min_margin: 0.25          # best must beat the next different customer by this much, else ask
+  no_match_below: 0.35      # best below this means "not in my customer list"
+  payer_name_min: 0.55      # bank payer name vs the customer, below this the payer is a third party
+
+bank:
+  date_window_days: 1       # a claim without a UTR is matched on amount and a +-1 day date window
+
+rules:
+  owner_approval_above_inr: 100000   # anything bigger waits for the owner, not the accountant
+  require_bank_confirmation: true    # a claim is never posted unless the bank export has the UTR/amount
+  block_duplicate_utr: true
+  allocation: oldest_invoice_first   # FIFO across open invoices; leftover becomes advance
+
+reply:
+  max_attempts: 2           # regenerate once if the guard or the number check rejects a message
+  languages: {hi: Hindi (Devanagari script), mr: Marathi (Devanagari script), en: English}

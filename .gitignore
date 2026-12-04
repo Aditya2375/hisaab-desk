@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+runs/*
+!runs/sample/
+data/ledger_after_approval.json

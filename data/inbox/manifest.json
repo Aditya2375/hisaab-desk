@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01_text_hinglish.txt",
+    "channel": "text",
+    "received_at": "2026-12-05T09:10:00+05:30"
+  },
+  {
+    "file": "02_voice_marathi.mp3",
+    "channel": "voice",
+    "received_at": "2026-12-05T09:14:00+05:30"
+  },
+  {
+    "file": "03_upi_screenshot_kulkarni.png",
+    "channel": "image",
+    "received_at": "2026-12-05T09:20:00+05:30"
+  },
+  {
+    "file": "04_voice_hindi_gupta.mp3",
+    "channel": "voice",
+    "received_at": "2026-12-05T09:31:00+05:30"
+  },
+  {
+    "file": "05_upi_screenshot_reddy.png",
+    "channel": "image",
+    "received_at": "2026-12-05T09:42:00+05:30"
+  },
+  {
+    "file": "06_text_sharma_again.txt",
+    "channel": "text",
+    "received_at": "2026-12-05T10:02:00+05:30"
+  },
+  {
+    "file": "07_text_mehta_english.txt",
+    "channel": "text",
+    "received_at": "2026-12-05T10:15:00+05:30"
+  }
+]

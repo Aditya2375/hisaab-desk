@@ -1,0 +1,60 @@
+[
+  {
+    "case": "01",
+    "language": "hi",
+    "text": "आपका 18000 रुपये का भुगतान हमारे बैंक स्टेटमेंट में पुष्टि हो गया है और यह प्रविष्टि मालिक या लेखापाल की स्वीकृति के लिए लंबित है।",
+    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+    "sent": true,
+    "attempts": 2
+  },
+  {
+    "case": "02",
+    "language": "mr",
+    "text": "तुमचे 12500 रुपयांचे पेमेंट बँकेच्या स्टेटमेंटमध्ये कन्फर्म झाले आहे. INV-2049 या इनव्हॉइसची एंट्री मालक किंवा अकाउंटंट यांच्या मंजुरीसाठी प्रलंबित आहे.",
+    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+    "sent": false,
+    "attempts": 2,
+    "note": "blocked by guard, goes to a person"
+  },
+  {
+    "case": "03",
+    "language": "mr",
+    "text": "तुमचे 30000 रुपयांचे पेमेंट आमच्या बँक स्टेटमेंटमध्ये कन्फर्म झाले आहे. INV-2060 या इनव्हॉइसची एंट्री मालक किंवा अकाउंटंट यांच्या मंजुरीसाठी प्रलंबित आहे.",
+    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+    "sent": false,
+    "attempts": 2,
+    "note": "blocked by guard, goes to a person"
+  },
+  {
+    "case": "04",
+    "language": "hi",
+    "text": "हमने 5000 रुपये का भुगतान संदेश प्राप्त किया है, लेकिन नाम से एक से अधिक खाते मेल खा रहे हैं। कृपया बताएं कि यह राशि गुप्ता ट्रेडर्स या गुप्ता प्रोविजन मार्केट के लिए है?",
+    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+    "sent": true,
+    "attempts": 1
+  },
+  {
+    "case": "05",
+    "language": "en",
+    "text": "We have received your payment message for 9800 INR, but it is not yet visible in our bank statement. We will check again and confirm once the amount reflects.",
+    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+    "sent": true,
+    "attempts": 1
+  },
+  {
+    "case": "06",
+    "language": "hi",
+    "text": "आपके द्वारा भेजा गया 18000 रुपये का पेमेंट रीफरेंस पहले ही प्राप्त हो चुका है और हमारे खाते में दर्ज कर लिया गया है। आपको इसे दोबारा भेजने की आवश्यकता नहीं है।",
+    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+    "sent": true,
+    "attempts": 1
+  },
+  {
+    "case": "07",
+    "language": "en",
+    "text": "We have confirmed your payment of 120000 INR in our bank statement. Due to the amount, the owner will approve the entry today.",
+    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+    "sent": true,
+    "attempts": 1
+  }
+]

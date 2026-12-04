@@ -1,0 +1,12 @@
+[project]
+name = "hisaab-desk"
+version = "0.1.0"
+description = "Payment proofs from WhatsApp (text, voice, screenshots) to ledger entries that wait for approval, built on Superlinked SIE."
+requires-python = ">=3.12"
+dependencies = ["sie-sdk", "pyyaml", "numpy"]
+
+[dependency-groups]
+data = ["pillow<13", "edge-tts"]
+
+[tool.uv]
+package = false

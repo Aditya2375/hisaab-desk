@@ -1,0 +1,58 @@
+[
+  {
+    "customer_id": "C002",
+    "customer": "Sharma General Stores",
+    "utr": "421900001234",
+    "amount": 18000,
+    "date": "2026-12-04",
+    "allocations": [
+      {
+        "invoice_id": "INV-2041",
+        "amount": 11000,
+        "invoice_cleared": true
+      },
+      {
+        "invoice_id": "INV-2057",
+        "amount": 7000,
+        "invoice_cleared": true
+      }
+    ],
+    "advance": 0,
+    "status": "pending_approval",
+    "case": "01"
+  },
+  {
+    "customer_id": "C001",
+    "customer": "Patil Kirana Store",
+    "utr": "421900002211",
+    "amount": 12500,
+    "date": "2026-12-04",
+    "allocations": [
+      {
+        "invoice_id": "INV-2049",
+        "amount": 12500,
+        "invoice_cleared": true
+      }
+    ],
+    "advance": 0,
+    "status": "pending_approval",
+    "case": "02"
+  },
+  {
+    "customer_id": "C005",
+    "customer": "Kulkarni Super Bazaar",
+    "utr": "421900003377",
+    "amount": 30000,
+    "date": "2026-12-04",
+    "allocations": [
+      {
+        "invoice_id": "INV-2060",
+        "amount": 30000,
+        "invoice_cleared": true
+      }
+    ],
+    "advance": 0,
+    "status": "pending_approval",
+    "case": "03"
+  }
+]
