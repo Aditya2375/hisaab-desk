@@ -71,7 +71,9 @@ uv run python hisaab.py approve runs/<run-dir> 01 02   # owner approves entries
 
 ## Demo video
 
-DEMO_LINK
+Demo video (2 min 44 s, shows the live run with every SIE call and the SIE console usage page): [demo/hisaab-desk-demo.mp4](https://github.com/Aditya2375/hisaab-desk/blob/main/demo/hisaab-desk-demo.mp4)
+
+![SIE console usage](demo/sie-console-usage.png)
 
 ## Licence
 
