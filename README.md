@@ -37,7 +37,7 @@ All calls go through the `sie-sdk` client to `https://api.superlinked.com` (see 
 | `Qwen/Qwen3-Reranker-0.6B` | `score` | `match_customer` | Rerank candidate customers, ambiguity check |
 | `Qwen/Qwen3Guard-Gen-4B` | chat completions | `guard_check` | Safety check on every outgoing message |
 
-The log of a real run is `runs/sample/sie_calls.json`: 50 calls, about 575 credits.
+The log of a real run is `runs/sample/sie_calls.json`: 50 calls, 532 credits.
 
 ## What the demo shows
 
@@ -45,7 +45,7 @@ Seven cases from `data/inbox/`:
 
 - 01 Hinglish text, two invoices cleared at once.
 - 02 Marathi voice note, customer name misspelled, matched anyway.
-- 03 Hindi voice note and a UPI screenshot with amount and UTR read from the image.
+- 03 UPI screenshot, amount and UTR read from the image.
 - 04 "Gupta" matches two customers. The agent asks which one instead of guessing.
 - 05 UTR is not in the bank export. Held, nothing booked, reply asks for the bank reference.
 - 06 Same UTR sent twice. Marked duplicate.
