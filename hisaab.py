@@ -177,7 +177,10 @@ def find_bank_row(rules, bank, fields, received_at):
         return None, "utr_not_in_bank_export"
     if amount is None:
         return None, "no_amount"
-    day = dt.date.fromisoformat(fields["paid_on"] or received_at[:10])
+    try:
+        day = dt.date.fromisoformat(fields["paid_on"] or received_at[:10])
+    except ValueError:
+        day = dt.date.fromisoformat(received_at[:10])
     w = rules["bank"]["date_window_days"]
     hits = [r for r in bank if r["amount_inr"] == amount and abs((dt.date.fromisoformat(r["date"]) - day).days) <= w]
     if len(hits) == 1:
@@ -265,6 +268,8 @@ def process(calls, rules, ledger, customers, vectors, bank, entry, seen_utrs, ca
     res["bank_check"] = {"found": bool(row), "how": how, "row": row}
     utr = fields.get("utr") or (row or {}).get("utr")
 
+    posted = {p.get("utr"): "ledger" for p in ledger["payments"] if p.get("utr")}
+    seen_utrs = {**posted, **seen_utrs}
     if rules["rules"]["block_duplicate_utr"] and utr and utr in seen_utrs:
         res["rules_fired"].append("duplicate_utr")
         res.update(decision="duplicate", note=f"UTR {utr} already claimed by case {seen_utrs[utr]}")
@@ -279,7 +284,7 @@ def process(calls, rules, ledger, customers, vectors, bank, entry, seen_utrs, ca
         res.update(decision="ask_customer", note="two or more customers fit the name; nothing posted", options=shops)
         facts.update(situation=f"We received your payment message of {amount} rupees but more than one account fits the name. "
                                f"Please tell us which shop it is for: {' or '.join(shops)}.")
-    elif not row and rules["rules"]["require_bank_confirmation"]:
+    elif (not row or how == "utr_amount_mismatch") and rules["rules"]["require_bank_confirmation"]:
         res["rules_fired"].append("not_in_bank_export")
         res.update(decision="hold_unverified", note=f"bank export check: {how}")
         facts.update(situation="We have your payment message but it is not showing in our bank statement yet. "
@@ -364,6 +369,9 @@ def approve(run_dir, ids):
         p = props.get(i)
         if not p:
             print(f"case {i}: no ready entry, not approved")
+            continue
+        if any(x.get("utr") == p["utr"] for x in ledger["payments"]):
+            print(f"case {i}: UTR {p['utr']} is already posted, skipped")
             continue
         ledger["payments"].append(dict(p, status="posted", approved_at=dt.datetime.now().isoformat(timespec="seconds")))
         print(f"case {i}: posted {p['amount']} for {p['customer']} (UTR {p['utr']})")
